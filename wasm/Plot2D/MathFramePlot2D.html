@@ -248,7 +248,24 @@ window.onclick = function(e) {
       var progressElement = document.getElementById('progress');
       var spinnerElement = document.getElementById('spinner');
 
+//      var Module = {
+		var runtimeReady = false, objectReady = false, mainStarted = false;
+      function tryStartMain() {
+        if (runtimeReady && objectReady && !mainStarted) {
+          mainStarted = true;
+          Module.callMain();
+        }
+      }
+      var paramsObj = document.getElementById('parameters');
+      paramsObj.addEventListener('load', function() { objectReady = true; tryStartMain(); });
+      if (paramsObj.contentDocument && paramsObj.contentDocument.readyState === 'complete' && paramsObj.contentDocument.location.href !== 'about:blank') {
+        objectReady = true;
+      }
+
       var Module = {
+        noInitialRun: true,
+        onRuntimeInitialized: function() { runtimeReady = true; tryStartMain(); },		
+		  
         preRun: [],
         postRun: [],
         print: (function() {
