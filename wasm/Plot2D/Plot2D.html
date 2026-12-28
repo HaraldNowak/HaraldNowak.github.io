@@ -1,0 +1,190 @@
+﻿<html>
+  <body>
+    <form id="form42"><input type="button" value="Plot" onClick="parent.Module.ccall('doResume', 'null')"><table border="1">
+        <tr bgcolor="#9acd32">
+          <th>Name</th>
+          <th>Input</th>
+          <th></th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>f(x)</td>
+          <td><input id="ID0EM" type="text" name="f(x)" value="3*sin(x)/x"></td>
+          <td></td>
+          <td>3*sin(x)/x</td>
+          <td>This is the first function to draw or the x component of a parametric line.</td>
+        </tr>
+        <tr>
+          <td>g(x)</td>
+          <td><input id="ID0EU" type="text" name="g(x)" value="xs:10*x;cos(xs)+cos(1.1*xs)"></td>
+          <td></td>
+          <td>xs:10*x;cos(xs)+cos(1.1*xs)</td>
+          <td>This is the 2nd function to draw, or the y component of a parametric line.</td>
+        </tr>
+        <tr>
+          <td>f_Color</td>
+          <td><input id="ID0E3" type="text" name="f_Color" value="0,255,0"></td>
+          <td><input id="pickerID0E3" type="color" name="picker_f_Color" onchange="setColorValue('ID0E3', this.value);"></td>
+          <td>0,255,0</td>
+          <td>The color of the first function f(x) in the form R,G,B (all between 0 and 255)</td>
+        </tr>
+        <tr>
+          <td>g_Color</td>
+          <td><input id="ID0EEB" type="text" name="g_Color" value="255,0,150"></td>
+          <td><input id="pickerID0EEB" type="color" name="picker_g_Color" onchange="setColorValue('ID0EEB', this.value);"></td>
+          <td>255,0,150</td>
+          <td>The color of the second function g(x) in the form R,G,B (all between 0 and 255)</td>
+        </tr>
+        <tr>
+          <td>bkgndColor</td>
+          <td><input id="ID0EMB" type="text" name="bkgndColor" value="0,0,0"></td>
+          <td><input id="pickerID0EMB" type="color" name="picker_bkgndColor" onchange="setColorValue('ID0EMB', this.value);"></td>
+          <td>0,0,0</td>
+          <td>The background color</td>
+        </tr>
+        <tr>
+          <td>gridColor</td>
+          <td><input id="ID0EUB" type="text" name="gridColor" value="0,255,0"></td>
+          <td><input id="pickerID0EUB" type="color" name="picker_gridColor" onchange="setColorValue('ID0EUB', this.value);"></td>
+          <td>0,255,0</td>
+          <td>The color of the axis and the grid</td>
+        </tr>
+        <tr>
+          <td>parametric</td>
+          <td><input id="ID0E3B" type="text" name="parametric" value="No"></td>
+          <td><select><option selected value="Yes" onClick="document.getElementById('ID0E3B').value='Yes';">Yes</option>
+              <option selected value="No" onClick="document.getElementById('ID0E3B').value='No';">No</option></select></td>
+          <td>No</td>
+          <td>If this is set to "Yes", functions f() and g() are the x,y components of a parametric line (f(t),g(t)).</td>
+        </tr>
+        <tr>
+          <td>t-min</td>
+          <td><input id="ID0EHC" type="text" name="t-min" value="0"></td>
+          <td></td>
+          <td>0</td>
+          <td>Only meaningful, if "parametric" is "yes": lower value of parameter t range.</td>
+        </tr>
+        <tr>
+          <td>t-max</td>
+          <td><input id="ID0EOC" type="text" name="t-max" value="10"></td>
+          <td></td>
+          <td>10</td>
+          <td>Only meaningful, if "parametric" is "yes": upper value of parameter t range.</td>
+        </tr>
+        <tr>
+          <td>dt</td>
+          <td><input id="ID0EVC" type="text" name="dt" value="0.1"></td>
+          <td></td>
+          <td>0.1</td>
+          <td>Only meaningful, if "parametric" is "yes": resolution of parameter t (the stepsize).</td>
+        </tr>
+        <tr>
+          <td>InitDim</td>
+          <td><input id="ID0E3C" type="text" name="InitDim" value="Yes"></td>
+          <td><select><option selected value="Yes" onClick="document.getElementById('ID0E3C').value='Yes';">Yes</option>
+              <option selected value="No" onClick="document.getElementById('ID0E3C').value='No';">No</option></select></td>
+          <td>Yes</td>
+          <td>If this is set to "Yes", the following 6 parameters are valid; if set to "No", the following 6 parameters are ignored.</td>
+        </tr>
+        <tr>
+          <td>x-left</td>
+          <td><input id="ID0EHD" type="text" name="x-left" value="-10"></td>
+          <td></td>
+          <td>-10</td>
+          <td>This is the left border of the visible area.</td>
+        </tr>
+        <tr>
+          <td>x-right</td>
+          <td><input id="ID0EOD" type="text" name="x-right" value="10"></td>
+          <td></td>
+          <td>10</td>
+          <td>This is the right border of the visible area.</td>
+        </tr>
+        <tr>
+          <td>y-upper</td>
+          <td><input id="ID0EVD" type="text" name="y-upper" value="10"></td>
+          <td></td>
+          <td>10</td>
+          <td>This is the upper border of the visible area.</td>
+        </tr>
+        <tr>
+          <td>y-lower</td>
+          <td><input id="ID0E3D" type="text" name="y-lower" value="-10"></td>
+          <td></td>
+          <td>-10</td>
+          <td>This is the lower border of the visible area.</td>
+        </tr>
+        <tr>
+          <td>phi</td>
+          <td><input id="ID0EDE" type="text" name="phi" value="0"></td>
+          <td></td>
+          <td>0</td>
+          <td>A angle around which the graph will be rotated.</td>
+        </tr>
+        <tr>
+          <td>epsilon</td>
+          <td><input id="ID0EKE" type="text" name="epsilon" value="0.00001"></td>
+          <td></td>
+          <td>0.00001</td>
+          <td>The maximum error tolerated, before bisection stops</td>
+        </tr>
+        <tr>
+          <td>precision</td>
+          <td><input id="ID0ERE" type="text" name="precision" value="10"></td>
+          <td></td>
+          <td>10</td>
+          <td>The number of digits to display on output.</td>
+        </tr>
+      </table><script>
+        function getValueByName( parmname ) {
+            var elements = document.getElementById("form42").elements ;
+            for( var i = 0, element; element = elements[i++]; ) {
+                if( element.name == parmname ) {
+                    return element.value ;
+                }
+            }
+            return "not found" ;
+        }
+		function dec( hexnumber ) {
+			number = parseInt( hexnumber, 16 ) ;
+			return number ;
+		}		
+		function setColorValue( id, colorhex ) {
+			var r = colorhex.substring(1,3) ;
+			var g = colorhex.substring(3,5) ;
+			var b = colorhex.substring(5,7) ;			
+			document.getElementById( id ).value = dec(r)+","+dec(g)+","+dec(b) ;
+		}
+		function getRGB(str,i)
+		{
+			var partsOfStr = str.split(',');
+			var colorcomp = parseInt(partsOfStr[i]) ;
+			return colorcomp ;
+		}
+		function hex( number ) {
+			var hexString = number.toString(16);
+			if (hexString.length % 2) {
+				hexString = '0' + hexString;
+			}
+			return hexString ;
+		}
+        function parseParameters()
+        {
+            var elements = document.getElementById("form42").elements ;
+            var params = '' ;
+            for( var i = 0, element; element = elements[i++]; ) {
+                params += (element.name + ": " + element.value) ;
+				var picker = document.getElementById('picker' + element.id) ;
+				if( picker != null ) {
+					var myval = hex(getRGB(element.value,0)) + hex(getRGB(element.value,1)) + hex(getRGB(element.value,2));
+					picker.value = "#"+myval.toString() ;
+				}
+				params += "\r\n" ;
+            }
+            //alert( params ) ;			
+        }
+		parseParameters() ;
+    </script><input type="button" value="Plot" onClick="parent.Module.ccall('doResume', 'null')"><input type="button" value="Searchroots" onClick="parent.Module.ccall('doResume1', 'null')"><input type="button" value="Eval" onClick="parent.Module.ccall('doResume2', 'null')"></form>
+  </body>
+</html>
